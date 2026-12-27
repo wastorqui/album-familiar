@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Action, Kid, Settings, State } from "@/lib/types";
 import { sortedKids } from "@/lib/logic";
 import { ageAt, today } from "@/lib/format";
-import { type ConfirmState, EmojiField, KID_COLORS, Sheet, Switch } from "./ui";
+import { type ConfirmState, EmojiField, KID_COLORS, MonthPicker, Sheet, Switch } from "./ui";
 
 export default function Ajustes({
   state, dispatch, setConfirm, flash, onWho, who, onDedication,
@@ -85,7 +85,7 @@ function KidEditor({ kid, isNew, onClose, dispatch, flash, setConfirm, hasMemori
         <label>Color</label>
         <div className="emoji-row">{KID_COLORS.map((c) => <button type="button" key={c} className={`color-opt c-${c} ${k.color === c ? "on" : ""}`} onClick={() => set({ color: c })} aria-label={c} />)}</div>
       </div>
-      <div className="field"><label>Fecha de nacimiento (para ver la edad en cada recuerdo)</label><input className="input" type="date" value={k.birthDate || ""} onChange={(e) => set({ birthDate: e.target.value || undefined })} /></div>
+      <div className="field"><label>Mes de nacimiento (para ver la edad en cada recuerdo)</label><MonthPicker value={k.birthDate} optional onChange={(v) => set({ birthDate: v })} /></div>
       <div className="toggle-row"><span>{k.active ? "Visible" : "Oculto"}</span><Switch on={k.active} onChange={(active) => set({ active })} /></div>
       <div className="foot">
         <button className="btn ghost" onClick={onClose}>Cancelar</button>

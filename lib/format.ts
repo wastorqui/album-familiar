@@ -39,5 +39,7 @@ export function ageAt(birthDate: string | undefined, iso: string) {
 }
 export const longDate = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-export const monthLabel = (iso: string) =>
-  new Date(iso.slice(0, 7) + "-15T12:00:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+export const monthLabel = (iso: string) => {
+  const t = new Date(iso.slice(0, 7) + "-15T12:00:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};

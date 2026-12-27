@@ -4,8 +4,7 @@ import type { Kind, Memory, Photo, State } from "@/lib/types";
 import { KINDS } from "@/lib/types";
 import { sortedKids } from "@/lib/logic";
 import { compress } from "@/lib/image";
-import { today } from "@/lib/format";
-import { Sheet } from "./ui";
+import { MonthPicker, Sheet } from "./ui";
 import { photoUrl } from "@/lib/photoUrl";
 
 type Upload = { key: string; preview: string; photo?: Photo; error?: boolean };
@@ -134,8 +133,8 @@ export default function Editor({
       </div>
 
       <div className="field">
-        <label>Fecha</label>
-        <input className="input" type="date" value={m.date} max={today()} onChange={(e) => e.target.value && set({ date: e.target.value })} />
+        <label>¿Cuándo fue?</label>
+        <MonthPicker value={m.date} onChange={(v) => v && set({ date: v })} />
       </div>
 
       <div className="foot">

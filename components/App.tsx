@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Action, Memory, Photo, State } from "@/lib/types";
 import { KINDS } from "@/lib/types";
 import { applyAction, sortedKids, sortedMemories } from "@/lib/logic";
-import { ageAt, longDate, monthLabel, today } from "@/lib/format";
+import { ageAt, monthLabel, today } from "@/lib/format";
 import { Confirm, type ConfirmState, Sheet } from "./ui";
 import Editor from "./Editor";
 import Book from "./Book";
@@ -86,7 +86,7 @@ export default function App() {
   if (!state) return <div className="loading">{loadError ? <p className="error" style={{ fontSize: 16, textAlign: "center", padding: 20 }}>{loadError}</p> : "📔"}</div>;
 
   const go = (t: Tab) => { setTab(t); window.scrollTo({ top: 0 }); };
-  const newMemory = (): Memory => ({ id: `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kidIds: [], date: today(), kind: "frase", title: "", text: "", photos: [], fav: false, at: "" });
+  const newMemory = (): Memory => ({ id: `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kidIds: [], date: today().slice(0, 7) + "-01", kind: "frase", title: "", text: "", photos: [], fav: false, at: "" });
   const cardProps = {
     state,
     onEdit: (m: Memory) => setEditing(m),
@@ -176,7 +176,7 @@ export function MemoryCard({ m, state, onEdit, onFav, onPhoto }: CardProps & { m
         </div>
       )}
       <div className="mem-body">
-        <div className="mem-meta"><span className="kind">{k.emoji} {k.label}</span><span>{longDate(m.date)}</span></div>
+        <div className="mem-meta"><span className="kind">{k.emoji} {k.label}</span><span>{monthLabel(m.date)}</span></div>
         {m.kidIds.length > 0 && (
           <div className="mem-kids">
             {m.kidIds.map((id) => state.kids[id]).filter(Boolean).map((kid) => {
@@ -206,7 +206,7 @@ function Inicio(p: CardProps & { onAdd: () => void; onAll: () => void; onDedicat
   const all = sortedMemories(state);
   const nPhotos = all.reduce((s, m) => s + m.photos.length, 0);
   const t = today();
-  const onThisDay = all.filter((m) => m.date.slice(5) === t.slice(5) && m.date.slice(0, 4) !== t.slice(0, 4));
+  const onThisDay = all.filter((m) => m.date.slice(5, 7) === t.slice(5, 7) && m.date.slice(0, 4) !== t.slice(0, 4));
 
   return (
     <>
@@ -227,7 +227,7 @@ function Inicio(p: CardProps & { onAdd: () => void; onAll: () => void; onDedicat
 
       {onThisDay.length > 0 && (
         <>
-          <div className="section-title">Tal día como hoy</div>
+          <div className="section-title">Tal mes como este, otros años</div>
           <div className="stack">{onThisDay.map((m) => <MemoryCard key={m.id} m={m} {...p} />)}</div>
         </>
       )}

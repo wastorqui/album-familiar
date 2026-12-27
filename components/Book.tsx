@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import type { State } from "@/lib/types";
 import { sortedKids, sortedMemories } from "@/lib/logic";
-import { longDate } from "@/lib/format";
+import { monthLabel } from "@/lib/format";
 import { photoUrl } from "@/lib/photoUrl";
 
 // Libro imprimible: se guarda como PDF desde el móvil u ordenador (Imprimir → Guardar como PDF).
@@ -53,7 +53,7 @@ export default function Book({ state }: { state: State }) {
         </div>
         {list.map((m) => (
           <div className="book-entry" key={m.id}>
-            <div className="book-date">{longDate(m.date)}{!kid && m.kidIds.length ? ` · ${m.kidIds.map((id) => state.kids[id]?.name).filter(Boolean).join(", ")}` : ""}</div>
+            <div className="book-date">{monthLabel(m.date)}{!kid && m.kidIds.length ? ` · ${m.kidIds.map((id) => state.kids[id]?.name).filter(Boolean).join(", ")}` : ""}</div>
             {m.title && (m.kind === "frase" ? <p className="mem-quote">{m.title}</p> : <p className="mem-title">{m.title}</p>)}
             {m.text && <p className="mem-text">{m.text}</p>}
             {m.photos.length > 0 && (

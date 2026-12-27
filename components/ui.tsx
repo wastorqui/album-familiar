@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export const KID_COLORS = ["melocoton", "lila", "menta", "cielo", "rosa", "limon"];
 
@@ -57,5 +57,39 @@ export function Confirm({ state, onClose }: { state: ConfirmState; onClose: () =
         <button className={`btn ${state?.danger ? "danger" : "primary"}`} onClick={() => { state?.onOk(); onClose(); }}>{state?.ok}</button>
       </div>
     </Sheet>
+  );
+}
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+/** Selector de mes y año. Guarda la fecha como AAAA-MM-01. */
+export function MonthPicker({ value, onChange, optional = false, minYear = 2010 }: { value?: string; onChange: (v: string | undefined) => void; optional?: boolean; minYear?: number }) {
+  const now = new Date();
+  const curY = now.getFullYear(), curM = now.getMonth() + 1;
+  const [y, setY] = useState<number | undefined>(value ? Number(value.slice(0, 4)) : undefined);
+  const [m, setM] = useState<number | undefined>(value ? Number(value.slice(5, 7)) : undefined);
+  useEffect(() => {
+    if (value) { setY(Number(value.slice(0, 4))); setM(Number(value.slice(5, 7))); }
+  }, [value]);
+  const years: number[] = [];
+  for (let i = curY; i >= Math.min(minYear, y ?? curY); i--) years.push(i);
+  const emit = (yy?: number, mm?: number) => {
+    if (yy === curY && mm && mm > curM) mm = curM; // no permite meses futuros
+    setY(yy); setM(mm);
+    if (yy && mm) onChange(`${yy}-${String(mm).padStart(2, "0")}-01`);
+    else if (optional && !yy && !mm) onChange(undefined);
+  };
+  const sel = { className: "input", style: { flex: 1 } as React.CSSProperties };
+  return (
+    <div style={{ display: "flex", gap: 8 }}>
+      <select {...sel} value={m ?? ""} onChange={(e) => emit(optional ? y : y ?? curY, e.target.value ? Number(e.target.value) : undefined)} aria-label="Mes">
+        {(optional || !m) && <option value="">Mes</option>}
+        {MESES.map((n, i) => <option key={n} value={i + 1} disabled={(y ?? curY) === curY && i + 1 > curM}>{n.charAt(0).toUpperCase() + n.slice(1)}</option>)}
+      </select>
+      <select {...sel} value={y ?? ""} onChange={(e) => emit(e.target.value ? Number(e.target.value) : undefined, m)} aria-label="Año">
+        {(optional || !y) && <option value="">Año</option>}
+        {years.map((yy) => <option key={yy} value={yy}>{yy}</option>)}
+      </select>
+    </div>
   );
 }

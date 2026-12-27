@@ -67,7 +67,7 @@ h1, h2, h3 { margin: 0; }
 .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 14px; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .search { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 11px 14px; font-size: 16px; margin: 10px 0 6px; }
-.month { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 22px 4px 10px; text-transform: capitalize; color: #5B2E24; }
+.month { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 22px 4px 10px; color: #5B2E24; }
 
 /* Tarjeta de recuerdo */
 .mem { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid #F1E9DF; }
